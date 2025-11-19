@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Management</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>User Management App</h1>
+
+    <h2>Add New User</h2>
+    <form action="/add_user" method="post">
+        <label>ID:</label> <input type="number" name="user_id" required><br>
+        <label>Name:</label> <input type="text" name="name" required><br>
+        <label>Website:</label> <input type="text" name="website" required><br>
+        <label>Age:</label> <input type="number" name="age" required><br>
+        <label>Role:</label> <input type="text" name="role" required><br>
+        <button type="submit">Add User</button>
+    </form>
+
+    <h2>All Users</h2>
+    <table border="1" cellpadding="6">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Website</th>
+            <th>Age</th>
+            <th>Role</th>
+            <th>Action</th>
+        </tr>
+        {% for id, user in users.items() %}
+        <tr>
+            <td>{{ id }}</td>
+            <td>{{ user.name }}</td>
+            <td>{{ user.website }}</td>
+            <td>{{ user.age }}</td>
+            <td>{{ user.role }}</td>
+            <td><a href="/delete/{{ id }}">Delete</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>
